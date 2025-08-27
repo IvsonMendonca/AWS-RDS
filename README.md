@@ -42,56 +42,56 @@ Este projeto demonstra como criar, configurar e interagir com um banco de dados 
 2. Clique em **Create security group**:  
    - **Nome:** DB Security Group  
    - **Descrição:** Permit access from Web Security Group  
-   - **VPC:** Lab VPC  
+   - **VPC:** Lab VPC 
 3. Adicione regra de entrada:  
    - **Tipo:** MySQL/Aurora (3306)  
    - **Fonte:** Web Security Group  
 4. Clique em **Create security group**.  
 
 ### 5.3 Criar um DB Subnet Group
-1. Vá em **Serviços → RDS → Subnet groups**.  
-2. Clique em **Create DB Subnet Group**:  
+A. Vá em **Serviços → RDS → Subnet groups**.  
+B. Clique em **Create DB Subnet Group**:  
    - **Nome:** DB Subnet Group  
    - **Descrição:** DB Subnet Group  
    - **VPC:** Lab VPC  
-3. Adicione subnets em duas Availability Zones:  
+C. Adicione subnets em duas Availability Zones:  
    - Zona 1 → 10.0.1.0/24  
    - Zona 2 → 10.0.3.0/24  
-4. Clique em **Create**.  
+D. Clique em **Create**.  
 
 ### 5.4 Criar uma Instância RDS Multi-AZ
-1. Vá em **Databases → Create database → Standard create**.  
-2. Configure:  
+A. Vá em **Databases → Create database → Standard create**.  
+B. Configure:  
    - **Engine:** MySQL (versão mais recente)  
    - **Template:** Dev/Test  
    - **Disponibilidade:** Multi-AZ DB Instance  
-3. Configuração da instância:  
+C. Configuração da instância:  
    - **DB instance identifier:** lab-db  
    - **Master username:** main  
-   - **Master password:** lab-password  
+   - **Master password:** xxx-xxxxxxxx  
    - **DB instance class:** db.t3.medium  
    - **Storage type:** General Purpose (SSD)  
-4. Conectividade:  
+D. Conectividade:  
    - **VPC:** Lab VPC  
    - **Security group:** DB Security Group  
-5. Configurações adicionais:  
+E. Configurações adicionais:  
    - **Initial database name:** lab  
    - Desative **Enable automated backups**  
-6. Clique em **Create database**.  
-7. Aguarde até a instância ficar **Available** (~4 minutos).  
-8. Copie o **Endpoint** para uso posterior.  
+F. Clique em **Create database**.  
+G. Aguarde até a instância ficar **Available** (~4 minutos).  
+H. Copie o **Endpoint** para uso posterior.  
 
 ### 5.5 Interagir com o Banco de Dados
-1. Copie o IP do WebServer e abra no navegador.  
-2. Clique no link **RDS** na aplicação web.  
-3. Configure a conexão:  
+A. Copie o IP do WebServer e abra no navegador.  
+B. Clique no link **RDS** na aplicação web.  
+C. Configure a conexão:  
    - **Endpoint:** cole o endpoint copiado  
    - **Database:** lab  
    - **Username:** main  
    - **Password:** xxx-xxxxxxxx  
-4. Clique em **Enviar**.  
-5. Teste criando, editando e removendo registros.  
-6. Os dados são persistidos no RDS e replicados automaticamente.  
+D. Clique em **Enviar**.  
+E. Teste criando, editando e removendo registros.  
+F. Os dados são persistidos no RDS e replicados automaticamente.  
 
 ---
 
@@ -106,8 +106,3 @@ Este projeto demonstra como criar, configurar e interagir com um banco de dados 
 | Database   | lab                           |
 
 ---
-
-## 7. Conclusão do Laboratório
-- Você concluiu o laboratório com sucesso!  
-- Clique em **End Lab → Sim** para encerrar.  
-- O painel indicará que a instância foi deletada, podendo fechar a mensagem.
